@@ -1,0 +1,11 @@
+name: Event-Keys
+version: '1.0'
+main: org.example.EventKeys.EventKeysPlugin
+api-version: '1.21'
+commands:
+  givenoisecanceler:
+    description: Gives the Noise Canceler item
+    permission: eventkeys.admin
+  givetreeheart:
+    description: Gives the Tree Heart item
+    permission: eventkeys.admin
