@@ -5,8 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="68b1c9ed-ff42-4815-8c59-07fa59587cbb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/NoiseCanceler/src/main/java/org/example/EventKeys/TimeLineItem.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/NoiseCanceler/src/main/java/org/example/EventKeys/TimeLineListener.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/NoiseCanceler/src/main/java/org/example/EventKeys/VoidEyeItem.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/NoiseCanceler/src/main/java/org/example/EventKeys/VoidEyeListener.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NoiseCanceler/src/main/java/org/example/EventKeys/EventKeysPlugin.java" beforeDir="false" afterPath="$PROJECT_DIR$/NoiseCanceler/src/main/java/org/example/EventKeys/EventKeysPlugin.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/NoiseCanceler/src/main/resources/plugin.yml" beforeDir="false" afterPath="$PROJECT_DIR$/NoiseCanceler/src/main/resources/plugin.yml" afterDir="false" />

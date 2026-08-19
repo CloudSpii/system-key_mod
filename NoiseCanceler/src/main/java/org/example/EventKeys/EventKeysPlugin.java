@@ -26,6 +26,8 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         getServer().getPluginManager().registerEvents(new MimicMaskListener(this), this);
         getServer().getPluginManager().registerEvents(new AimSwapListener(this), this);
         getServer().getPluginManager().registerEvents(new TimeLineListener(this), this);
+        getServer().getPluginManager().registerEvents(new VoidEyeListener(this), this);
+
 
         // Register commands
         if (getCommand("givenoisecanceler") != null) {
@@ -42,6 +44,9 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         }
         if (getCommand("givetimeline") != null) {
             getCommand("givetimeline").setExecutor(this);
+        }
+        if (getCommand("givevoideye") != null) {
+            getCommand("givevoideye").setExecutor(this);
         }
 
         // Repeating Task (Runs every 1 second / 20 ticks)
@@ -87,6 +92,9 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
                     // Accelerate crops and saplings
                     TreeHeartListener.growNearbyPlants(player);
                 }
+
+                // Void Eye Handling
+                VoidEyeListener.checkVoidProtection(this, player);
 
                 // Mimic Mask Handling
                 boolean wearingMask = MimicMaskItem.isMimicMask(this, player.getInventory().getHelmet());
@@ -137,6 +145,10 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         }  else if (command.getName().equalsIgnoreCase("givetimeline")) {
             player.getInventory().addItem(TimeLineItem.createTimeLine(this));
             player.sendActionBar("§aYou now walk the path of the Time Keeper!");
+            return true;
+        }  else if (command.getName().equalsIgnoreCase("givevoideye")) {
+            player.getInventory().addItem(VoidEyeItem.createVoidEye(this));
+            player.sendActionBar("§aThe Abyss now supports you!");
             return true;
         }
 
