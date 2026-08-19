@@ -100,24 +100,7 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
                 VoidEyeListener.checkVoidProtection(this, player);
 
                 // Mimic Mask Handling
-                boolean wearingMask = MimicMaskItem.isMimicMask(this, player.getInventory().getHelmet());
-                if (wearingMask) {
-                    // Suppress all potion effect particles by re-applying active effects with particles = false
-                    List<PotionEffect> activeEffects = new ArrayList<>(player.getActivePotionEffects());
-                    for (PotionEffect effect : activeEffects) {
-                        if (effect.hasParticles()) {
-                            player.removePotionEffect(effect.getType());
-                            player.addPotionEffect(new PotionEffect(
-                                    effect.getType(),
-                                    effect.getDuration(),
-                                    effect.getAmplifier(),
-                                    effect.isAmbient(),
-                                    false, // Hide particles
-                                    effect.hasIcon()
-                            ));
-                        }
-                    }
-                }
+                MimicMaskListener.handleMaskWornEffects(this, player);
             }
         }, 0L, 20L);
     }

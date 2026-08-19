@@ -13,7 +13,7 @@ import java.util.List;
 public class MimicMaskItem {
 
     public static ItemStack createMimicMask(JavaPlugin plugin) {
-        ItemStack item = new ItemStack(Material.CARVED_PUMPKIN);
+        ItemStack item = new ItemStack(Material.PLAYER_HEAD);
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return item;
 
@@ -21,7 +21,6 @@ public class MimicMaskItem {
         meta.setEnchantmentGlintOverride(true);
         meta.setMaxStackSize(1);
         meta.setFireResistant(true);
-        meta.setUnbreakable(true);
 
         NamespacedKey key = new NamespacedKey(plugin, "mimic_mask");
         meta.getPersistentDataContainer().set(key, PersistentDataType.BYTE, (byte) 1);
