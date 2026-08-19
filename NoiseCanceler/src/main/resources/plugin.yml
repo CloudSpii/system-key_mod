@@ -9,3 +9,6 @@ commands:
   givetreeheart:
     description: Gives the Tree Heart item
     permission: eventkeys.admin
+  givemimicsmask:
+    description: Gives Mimic's Mask item
+    permission: eventkeys.admin

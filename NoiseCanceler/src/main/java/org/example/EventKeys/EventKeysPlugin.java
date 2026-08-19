@@ -12,6 +12,9 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
 
     @Override
@@ -20,6 +23,7 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         getServer().getPluginManager().registerEvents(new SculkListener(this), this);
         getServer().getPluginManager().registerEvents(new TreeHeartListener(this), this);
         getServer().getPluginManager().registerEvents(new AnvilListener(this), this);
+        getServer().getPluginManager().registerEvents(new MimicMaskListener(this), this);
 
         // Register commands
         if (getCommand("givenoisecanceler") != null) {
@@ -27,6 +31,9 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         }
         if (getCommand("givetreeheart") != null) {
             getCommand("givetreeheart").setExecutor(this);
+        }
+        if (getCommand("givemimicsmask") != null) {
+            getCommand("givemimicsmask").setExecutor(this);
         }
 
         // Repeating Task (Runs every 1 second / 20 ticks)
@@ -72,6 +79,26 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
                     // Accelerate crops and saplings
                     TreeHeartListener.growNearbyPlants(player);
                 }
+
+                // Mimic Mask Handling
+                boolean wearingMask = MimicMaskItem.isMimicMask(this, player.getInventory().getHelmet());
+                if (wearingMask) {
+                    // Suppress all potion effect particles by re-applying active effects with particles = false
+                    List<PotionEffect> activeEffects = new ArrayList<>(player.getActivePotionEffects());
+                    for (PotionEffect effect : activeEffects) {
+                        if (effect.hasParticles()) {
+                            player.removePotionEffect(effect.getType());
+                            player.addPotionEffect(new PotionEffect(
+                                    effect.getType(),
+                                    effect.getDuration(),
+                                    effect.getAmplifier(),
+                                    effect.isAmbient(),
+                                    false, // Hide particles
+                                    effect.hasIcon()
+                            ));
+                        }
+                    }
+                }
             }
         }, 0L, 20L);
     }
@@ -90,6 +117,10 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         } else if (command.getName().equalsIgnoreCase("givetreeheart")) {
             player.getInventory().addItem(TreeHeartItem.createTreeHeart(this));
             player.sendActionBar("§aYou were blessed by the world tree!");
+            return true;
+        }  else if (command.getName().equalsIgnoreCase("givemimicsmask")) {
+            player.getInventory().addItem(MimicMaskItem.createMimicMask(this));
+            player.sendActionBar("§aYou now poses the Mimics power!");
             return true;
         }
 
