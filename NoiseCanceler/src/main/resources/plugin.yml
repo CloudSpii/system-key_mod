@@ -13,5 +13,8 @@ commands:
     description: Gives Mimic's Mask item
     permission: eventkeys.admin
   giveaimswap:
-    description: Gives Aim swap item
+    description: Gives Aim Swap item
+    permission: eventkeys.admin
+  givetimeline:
+    description: Gives Time Line item
     permission: eventkeys.admin
