@@ -24,6 +24,7 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         getServer().getPluginManager().registerEvents(new TreeHeartListener(this), this);
         getServer().getPluginManager().registerEvents(new AnvilListener(this), this);
         getServer().getPluginManager().registerEvents(new MimicMaskListener(this), this);
+        getServer().getPluginManager().registerEvents(new AimSwapListener(this), this);
 
         // Register commands
         if (getCommand("givenoisecanceler") != null) {
@@ -34,6 +35,9 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         }
         if (getCommand("givemimicsmask") != null) {
             getCommand("givemimicsmask").setExecutor(this);
+        }
+        if (getCommand("giveaimswap") != null) {
+            getCommand("giveaimswap").setExecutor(this);
         }
 
         // Repeating Task (Runs every 1 second / 20 ticks)
@@ -121,6 +125,10 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         }  else if (command.getName().equalsIgnoreCase("givemimicsmask")) {
             player.getInventory().addItem(MimicMaskItem.createMimicMask(this));
             player.sendActionBar("§aYou now poses the Mimics power!");
+            return true;
+        }  else if (command.getName().equalsIgnoreCase("giveaimswap")) {
+            player.getInventory().addItem(AimSwapItem.createAimSwap(this));
+            player.sendActionBar("§aYou inherited the Legacy of a Hero!");
             return true;
         }
 
