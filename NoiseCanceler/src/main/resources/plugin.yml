@@ -21,3 +21,6 @@ commands:
   givevoideye:
     description: Gives Void Eye item
     permission: eventkeys.admin
+  givepuppeteerstring:
+    description: Gives Puppeteers String item
+    permission: eventkeys.admin

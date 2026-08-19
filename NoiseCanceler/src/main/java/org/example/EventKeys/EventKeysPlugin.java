@@ -27,7 +27,7 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         getServer().getPluginManager().registerEvents(new AimSwapListener(this), this);
         getServer().getPluginManager().registerEvents(new TimeLineListener(this), this);
         getServer().getPluginManager().registerEvents(new VoidEyeListener(this), this);
-
+        getServer().getPluginManager().registerEvents(new PuppeteerStringListener(this), this);
 
         // Register commands
         if (getCommand("givenoisecanceler") != null) {
@@ -47,6 +47,9 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         }
         if (getCommand("givevoideye") != null) {
             getCommand("givevoideye").setExecutor(this);
+        }
+        if (getCommand("givepuppeteerstring") != null) {
+            getCommand("givepuppeteerstring").setExecutor(this);
         }
 
         // Repeating Task (Runs every 1 second / 20 ticks)
@@ -149,6 +152,10 @@ public class EventKeysPlugin extends JavaPlugin implements CommandExecutor {
         }  else if (command.getName().equalsIgnoreCase("givevoideye")) {
             player.getInventory().addItem(VoidEyeItem.createVoidEye(this));
             player.sendActionBar("§aThe Abyss now supports you!");
+            return true;
+        }  else if (command.getName().equalsIgnoreCase("givepuppeteerstring")) {
+            player.getInventory().addItem(PuppeteerStringItem.createPuppeteerString(this));
+            player.sendActionBar("§aYou are the Puppeteer!");
             return true;
         }
 

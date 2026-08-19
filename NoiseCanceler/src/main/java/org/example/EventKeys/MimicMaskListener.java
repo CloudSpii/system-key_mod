@@ -6,6 +6,7 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -99,5 +100,13 @@ public class MimicMaskListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         mimicIndices.remove(event.getPlayer().getUniqueId());
+    }
+
+    @EventHandler
+    public void onBlockPlace(BlockPlaceEvent event) {
+        if (MimicMaskItem.isMimicMask(plugin, event.getItemInHand())) {
+            event.setCancelled(true);
+            event.getPlayer().sendActionBar("§cMimics Mask can't be placed!");
+        }
     }
 }
